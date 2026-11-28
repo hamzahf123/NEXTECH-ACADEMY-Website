@@ -2238,11 +2238,14 @@ a.contact-card:hover { border-color: var(--copper); background: var(--paper-soft
 .campaign__poster {
   position: relative;
   border: 1px solid var(--rule);
-  padding: 6px;
+  padding: 14px;
   background: var(--paper-soft);
   box-shadow: var(--shadow-plate);
 }
-.campaign__poster img { width: 100%; filter: sepia(0.2) saturate(0.85) contrast(1.02); }
+
+.campaign__poster figure { margin: 0; }
+.campaign__poster figcaption { margin-top: 10px; padding: 0 2px; }
+.campaign__poster img { width: 100%; height: auto; filter: sepia(0.2) saturate(0.85) contrast(1.02); }
 .campaign__copy h2 { margin-bottom: 16px; }
 .campaign__list { display: grid; gap: 11px; margin-top: 22px; }
 .campaign__list li {
@@ -3164,8 +3167,8 @@ a.apply__detail:hover strong { color: var(--copper); }
   .portal-hero__chips { font-size: 8.5px; }
   .login-card { max-width: none; }
   .apply__seal { gap: 12px; }
-  .campaign { padding: 18px; }
-  .campaign__poster { max-width: 280px; }
+   .campaign { grid-template-columns: 1fr; gap: 22px; padding: 18px; }
+  .campaign__poster { width: 100%; max-width: 380px; margin-inline: auto; }
   .course-row__meta { font-size: 10px; }
   .ceo { padding: 18px; }
   .ceo__portrait { max-width: 260px; margin-inline: auto; }
