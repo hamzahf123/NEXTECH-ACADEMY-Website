@@ -525,7 +525,8 @@ table { border-collapse: collapse; }
 .nav__link:hover, .nav__link.is-active { color: var(--copper); }
 .nav__link:hover::after, .nav__link.is-active::after { transform: scaleX(1); }
 .nav__link .caret { opacity: 0.6; transition: transform 0.3s var(--ease); }
-.nav__item--mega:hover .caret { transform: rotate(180deg); }
+.nav__item--mega.is-open .caret { transform: rotate(180deg); }
+
 
 .mega {
   position: absolute;
@@ -551,8 +552,8 @@ table { border-collapse: collapse; }
   border: 1px solid var(--rule-soft);
   pointer-events: none;
 }
-.nav__item--mega:hover .mega,
-.nav__item--mega:focus-within .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+.nav__item--mega.is-open .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .mega__label {
   font-size: 9.5px;
   font-weight: 600;

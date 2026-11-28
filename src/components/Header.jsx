@@ -7,16 +7,36 @@ import Mark from './Mark.jsx';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [mega, setMega] = useState(false);
   const headRef = useRef(null);
   const progressRef = useRef(null);
   const closeRef = useRef(null);
+  const megaRef = useRef(null);
+  const megaTimer = useRef(0);
   const { pathname, hash } = useLocation();
 
-  /* Close the mobile drawer whenever the route (or #hash) changes, so tapping
-     a menu link no longer leaves the drawer sitting on top of the new page. */
+  /* Route badalne par drawer aur programs menu dono band */
   useEffect(() => {
     setOpen(false);
+    setMega(false);
   }, [pathname, hash]);
+
+  useEffect(() => () => window.clearTimeout(megaTimer.current), []);
+
+  const openMega = () => {
+    window.clearTimeout(megaTimer.current);
+    setMega(true);
+  };
+
+  const closeMega = (immediate = false) => {
+    window.clearTimeout(megaTimer.current);
+    if (immediate) {
+      setMega(false);
+      return;
+    }
+    /* 140ms grace: nav item se panel tak 10px gap cross karne ke liye */
+    megaTimer.current = window.setTimeout(() => setMega(false), 140);
+  };
 
   /* Escape key closes the drawer too. */
   useEffect(() => {
@@ -56,7 +76,6 @@ export default function Header() {
 
   return (
     <>
-
       <div className="topbar">
         <div className="container topbar__inner">
           <div className="topbar__group">
@@ -102,14 +121,37 @@ export default function Header() {
             <ul className="nav__list">
               {NAV.map((item) =>
                 item.label === 'Courses' ? (
-                  <li key={item.to} className="nav__item nav__item--mega">
+                  <li
+                    key={item.to}
+                    ref={megaRef}
+                    className={'nav__item nav__item--mega' + (mega ? ' is-open' : '')}
+                    onPointerEnter={openMega}
+                    onPointerLeave={() => closeMega()}
+                    onFocus={openMega}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) closeMega();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape' && mega) closeMega(true);
+                    }}
+                  >
                     <NavLink
                       to={item.to}
                       className={({ isActive }) => 'nav__link ' + (isActive ? 'is-active' : '')}
+                      aria-haspopup="true"
+                      aria-expanded={mega}
+                      aria-controls="programs-menu"
+                      onClick={() => closeMega(true)}
                     >
                       Courses <Icon name="chevron-down" size={11} className="caret" />
                     </NavLink>
-                    <div className="mega">
+                    <div
+                      className="mega"
+                      id="programs-menu"
+                      onClick={(e) => {
+                        if (e.target.closest('a')) closeMega(true);
+                      }}
+                    >
                       <div className="mega__col">
                         <p className="mega__label">Academic classes · IX – XII</p>
                         {academicPrograms.map((p) => (
