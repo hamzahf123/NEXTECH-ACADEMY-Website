@@ -1505,12 +1505,13 @@ table { border-collapse: collapse; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2.2vw, 28px);
-  align-items: start;
+  align-items:  stretch;
 }
 .gallery__item { margin: 0; }
 .gallery__media {
   position: relative;
   display: block;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border: 1px solid var(--rule);
   padding: 6px;
@@ -1518,8 +1519,9 @@ table { border-collapse: collapse; }
 }
 .gallery__media img {
   width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
   transition: transform 0.9s var(--ease);
 }
 
