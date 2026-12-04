@@ -1505,24 +1505,24 @@ table { border-collapse: collapse; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2.2vw, 28px);
+  align-items: start;
 }
 .gallery__item { margin: 0; }
 .gallery__media {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--rule);
   padding: 6px;
   background: var(--paper-soft);
 }
 .gallery__media img {
-  width: 100%; height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  background: var(--paper-soft);
+  width: 100%;
+  height: auto;
+  display: block;
   transition: transform 0.9s var(--ease);
 }
+
 
 
 .gallery__item:hover .gallery__media img { transform: scale(1.03); }
